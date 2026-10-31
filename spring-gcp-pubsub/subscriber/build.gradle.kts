@@ -1,0 +1,7 @@
+plugins { java; id("org.springframework.boot") }
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("com.google.cloud:spring-cloud-gcp-dependencies:8.3.1"))
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("com.google.cloud:spring-cloud-gcp-starter-pubsub")
+}

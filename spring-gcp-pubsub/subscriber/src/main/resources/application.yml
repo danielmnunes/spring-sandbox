@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: subscriber
+  main:
+    web-application-type: none
+  cloud:
+    gcp:
+      project-id: ${GCP_PROJECT_ID:pubsub-local}
+      pubsub:
+        emulator-host: ${PUBSUB_EMULATOR_HOST:}
+app:
+  pubsub:
+    subscription: ${PUBSUB_SUBSCRIPTION:demo-subscription}

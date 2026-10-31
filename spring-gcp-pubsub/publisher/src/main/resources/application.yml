@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: publisher
+  cloud:
+    gcp:
+      project-id: ${GCP_PROJECT_ID:pubsub-local}
+      pubsub:
+        emulator-host: ${PUBSUB_EMULATOR_HOST:}
+app:
+  pubsub:
+    topic: ${PUBSUB_TOPIC:demo-topic}
