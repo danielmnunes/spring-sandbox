@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: spring-dados-financeiros
+  docker:
+    compose:
+      enabled: ${DOCKER_COMPOSE_ENABLED:true}
+      lifecycle-management: start-only
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/financeiro}
+    username: ${DATABASE_USER:laboratorio}
+    password: ${DATABASE_PASSWORD:laboratorio}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update

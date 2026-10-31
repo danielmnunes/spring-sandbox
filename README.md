@@ -4,6 +4,7 @@ Um espaço para aprender e testar recursos do ecossistema Spring por meio de exe
 
 ## Laboratórios
 
+- [Spring + dados financeiros](spring-dados-financeiros/README.md): transações e saldo com Spring Data JPA e PostgreSQL.
 - [Spring + EventStoreDB](spring-eventstoredb/README.md): event sourcing de pedidos com Spring e KurrentDB.
 - [Spring + Google Cloud Pub/Sub](spring-gcp-pubsub/README.md): duas aplicações que publicam e consomem mensagens, com emulador local e suporte à GCP.
 
