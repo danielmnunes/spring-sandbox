@@ -1,0 +1,9 @@
+# Papéis opcionais. Sua disponibilidade depende da versão e das permissões do Codex.
+[agents.spring_mentor]
+description = "Cria e explica laboratórios Spring didáticos. Leia AGENTS.md e .claude/agents/spring-mentor.md e siga o perfil ao realizar a tarefa."
+
+[agents.spring_reviewer]
+description = "Revisa laboratórios Spring sem editar arquivos. Leia AGENTS.md e .claude/agents/spring-reviewer.md e relate evidências, testes e limitações."
+
+[agents.mensageria_reviewer]
+description = "Revisa integração de mensageria sem editar arquivos. Leia AGENTS.md e .claude/agents/mensageria-reviewer.md e relate evidências e limitações."
