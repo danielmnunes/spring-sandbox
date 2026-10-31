@@ -4,6 +4,7 @@ Um espaço para aprender e testar recursos do ecossistema Spring por meio de exe
 
 ## Laboratórios
 
+- [Spring + EventStoreDB](spring-eventstoredb/README.md): event sourcing de pedidos com Spring e KurrentDB.
 - [Spring + Google Cloud Pub/Sub](spring-gcp-pubsub/README.md): duas aplicações que publicam e consomem mensagens, com emulador local e suporte à GCP.
 
 Cada laboratório tem seus próprios pré-requisitos, comandos, versões e instruções no respectivo README.

@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: spring-eventstoredb
+  docker:
+    compose:
+      enabled: ${DOCKER_COMPOSE_ENABLED:true}
+      lifecycle-management: start-only
+app:
+  eventstore:
+    connection-string: ${EVENTSTORE_CONNECTION_STRING:kurrentdb://localhost:2113?tls=false}

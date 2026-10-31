@@ -1,0 +1,10 @@
+services:
+  eventstore:
+    image: kurrentplatform/kurrentdb:26.2.3
+    command: ["--insecure"]
+    ports:
+      - "127.0.0.1:2113:2113"
+    volumes:
+      - eventstore-data:/var/lib/kurrentdb
+volumes:
+  eventstore-data:
