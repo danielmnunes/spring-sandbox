@@ -56,7 +56,7 @@ Cada resposta demora mais que os 300 ms permitidos: após três tentativas a API
 
 ## Configuração e comportamento
 
-Variáveis opcionais ao iniciar: `PORT` (8080), `DOWNSTREAM_URL` (`http://localhost:8080/simulator/resource`), `TIMEOUT_MS` (300), `ATTEMPTS` (3, incluindo a primeira; 1 a 10), `BACKOFF_MS` (100) e `OPEN_MS` (5000). Se mudar `PORT`, ajuste também `DOWNSTREAM_URL`. Timeout e duração aberta devem ser positivos; backoff vai de 0 a 10000 ms. O timeout se aplica a cada tentativa, não ao tempo total. Esperas usam backoff exponencial com jitter uniforme entre zero e o teto, limitado a 10 segundos. Repetem-se falhas de conexão, timeout e respostas 5xx; respostas 4xx não são repetidas. A API expõe falhas como 503.
+Variáveis opcionais ao iniciar: `PORT` (8080), `DOWNSTREAM_URL` (`http://localhost:8080/simulator/resource`), `TIMEOUT_MS` (300), `ATTEMPTS` (3, incluindo a primeira; 1 a 10), `BACKOFF_MS` (100) e `OPEN_MS` (5000). Se mudar `PORT`, ajuste também `DOWNSTREAM_URL`. Timeout e duração aberta devem ser positivos; backoff vai de 0 a 10000 ms. O timeout se aplica a cada tentativa, incluindo a leitura integral do corpo, não ao tempo total. Ao vencer, o cliente cancela a requisição pendente; o cancelamento não garante que o servidor pare de processá-la. Esperas usam backoff exponencial com jitter uniforme entre zero e o teto, limitado a 10 segundos. Repetem-se falhas de conexão, timeout e respostas 5xx; respostas 4xx não são repetidas. A API expõe falhas como 503.
 
 O circuito didático abre após duas chamadas lógicas consecutivas malsucedidas, cada uma já com suas tentativas; sucesso zera a contagem. Após o prazo aberto admite uma única chamada de teste por vez, também com suas tentativas. O estado e as métricas são locais ao processo e não persistem. É uma implementação pequena para estudo, sem janela deslizante nem proteção de concorrência por bulkhead; em produção avalie uma biblioteca consolidada, limites globais de tempo, volume, observabilidade e isolamento.
 
@@ -68,4 +68,4 @@ A repetição protege apenas o GET de leitura. Não há escrita de negócio nest
 ./gradlew clean build
 ```
 
-Os testes usam a porta local 18765, que deve estar livre, e verificam recuperação transitória, tentativas, abertura, recuperação, timeout, métricas e exclusão de probes concorrentes. Interrompa o processo com Ctrl+C. Para remover os artefatos locais execute `./gradlew clean`; não há dados persistentes ou contêineres a limpar.
+Os testes usam a porta local 18765, que deve estar livre, e verificam recuperação transitória, tentativas, abertura, recuperação, timeout antes dos cabeçalhos e durante o corpo, métricas e exclusão de probes concorrentes. Um servidor de teste envia cabeçalhos e o primeiro byte antes de atrasar o restante, verificando tentativas e recuperação do probe HALF_OPEN. Interrompa o processo com Ctrl+C. Para remover os artefatos locais execute `./gradlew clean`; não há dados persistentes ou contêineres a limpar.

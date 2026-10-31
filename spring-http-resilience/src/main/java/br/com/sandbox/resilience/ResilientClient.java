@@ -7,7 +7,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -56,7 +59,20 @@ class ResilientClient {
             metrics.counter("lab.http.attempts").increment();
             try {
                 HttpRequest request = HttpRequest.newBuilder(uri).timeout(timeout).GET().build();
-                HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+                var pending = http.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+                HttpResponse<String> response;
+                try {
+                    response = pending.get(timeout.toNanos(), TimeUnit.NANOSECONDS);
+                } catch (TimeoutException e) {
+                    pending.cancel(true);
+                    throw new java.net.http.HttpTimeoutException("timeout na resposta completa");
+                } catch (InterruptedException e) {
+                    pending.cancel(true);
+                    throw e;
+                } catch (ExecutionException e) {
+                    if (e.getCause() instanceof IOException) throw (IOException) e.getCause();
+                    throw new IllegalStateException("falha inesperada na chamada HTTP", e.getCause());
+                }
                 if (response.statusCode() >= 200 && response.statusCode() < 300) return response.body();
                 if (response.statusCode() < 500) throw new NonRetryable("dependência retornou " + response.statusCode());
             } catch (IOException e) {
