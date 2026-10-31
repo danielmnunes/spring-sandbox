@@ -1,11 +1,9 @@
-plugins {
-    id("org.springframework.boot") version "4.1.2" apply false
-}
+plugins { alias(libs.plugins.spring.boot) apply false }
 
 subprojects {
-    apply(plugin = "java")
     group = "br.com.sandbox"
     version = "0.0.1-SNAPSHOT"
-    repositories { mavenCentral() }
-    configure<JavaPluginExtension> { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    plugins.withId("java") {
+        configure<JavaPluginExtension> { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    }
 }

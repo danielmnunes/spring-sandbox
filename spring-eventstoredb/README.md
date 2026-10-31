@@ -19,10 +19,12 @@ JDK 25, Docker com Compose e `curl`. O wrapper baixa o Gradle. A imagem `kurrent
 
 ## Iniciar localmente
 
+O código da aplicação fica no subprojeto `app/`; o build e o catálogo de versões permanecem independentes neste laboratório.
+
 Na pasta `spring-eventstoredb`, execute:
 
 ```bash
-./gradlew bootRun
+./gradlew :app:bootRun
 ```
 
 A integração Docker Compose do Spring Boot inicia o banco e aguarda a disponibilidade da porta. O contêiner permanece ligado quando a aplicação termina (`start-only`), e os dados ficam no volume `eventstore-data`. A porta 2113 é publicada somente em `127.0.0.1`. A API usa a porta 8080; altere-a com `SERVER_PORT` se necessário.

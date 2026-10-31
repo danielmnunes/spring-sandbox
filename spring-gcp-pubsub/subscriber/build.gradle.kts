@@ -1,13 +1,12 @@
-plugins { java; id("org.springframework.boot") }
+plugins { java; alias(libs.plugins.spring.boot) }
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
-    implementation(platform("com.google.cloud:spring-cloud-gcp-dependencies:8.3.1"))
+    implementation(platform(libs.spring.boot.bom))
+    implementation(platform(libs.spring.cloud.gcp.bom))
     implementation("org.springframework.boot:spring-boot-starter")
-    implementation("com.google.cloud:spring-cloud-gcp-starter-pubsub")
-    developmentOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
-    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+    implementation(libs.spring.cloud.gcp.pubsub)
+    developmentOnly(platform(libs.spring.boot.bom))
+    developmentOnly(libs.spring.boot.docker.compose)
 }
-
 tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
     workingDir = rootProject.projectDir
 }

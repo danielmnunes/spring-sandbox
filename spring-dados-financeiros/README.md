@@ -16,10 +16,12 @@ JDK 25, Docker com Compose e `curl`. O Gradle Wrapper baixa o Gradle. O projeto 
 
 ## Iniciar
 
+O código da aplicação fica no subprojeto `app/`; o build e o catálogo de versões permanecem independentes neste laboratório.
+
 Na pasta `spring-dados-financeiros`:
 
 ```bash
-./gradlew bootRun
+./gradlew :app:bootRun
 ```
 
 O Spring Boot Docker Compose inicia o KurrentDB e o PostgreSQL. O banco permanece ligado quando a aplicação termina (`start-only`) e os eventos persistem no volume `kurrent-data`; a projeção e seu checkpoint ficam em `projection-data`. As portas 2113 e 5432 são publicadas somente em `127.0.0.1`. A API usa a porta 8080 (`SERVER_PORT` permite alterá-la). Se outro serviço estiver usando uma dessas portas, pare-o antes de iniciar este laboratório. As credenciais PostgreSQL `laboratorio` são apenas para uso local.
