@@ -6,5 +6,21 @@ services:
       - "127.0.0.1:2113:2113"
     volumes:
       - kurrent-data:/var/lib/kurrentdb
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: financeiro_projecao
+      POSTGRES_USER: laboratorio
+      POSTGRES_PASSWORD: laboratorio
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - projection-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laboratorio -d financeiro_projecao"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 volumes:
+  projection-data:
   kurrent-data:
