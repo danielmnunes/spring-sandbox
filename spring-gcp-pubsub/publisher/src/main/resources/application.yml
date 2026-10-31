@@ -1,4 +1,8 @@
 spring:
+  docker:
+    compose:
+      enabled: ${DOCKER_COMPOSE_ENABLED:false}
+      lifecycle-management: start-only
   application:
     name: publisher
   cloud:

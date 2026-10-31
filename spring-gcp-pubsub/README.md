@@ -10,24 +10,26 @@ Exemplo com duas aplicações Java 25: `publisher` recebe uma mensagem HTTP e pu
 
 ## Executar com o emulador
 
-Na pasta `spring-gcp-pubsub`:
+Na pasta `spring-gcp-pubsub`, configure as variáveis e inicie o publisher:
 
 ```bash
-docker compose up -d
 export GCP_PROJECT_ID=pubsub-local
 export PUBSUB_EMULATOR_HOST=localhost:8085
-./scripts/create-resources.sh
+export DOCKER_COMPOSE_ENABLED=true
+./gradlew :publisher:bootRun
 ```
 
-Aguarde o emulador iniciar antes de executar o script. Em dois terminais, com as mesmas variáveis de ambiente:
+A integração Docker Compose do Spring Boot inicia o emulador automaticamente. Aguarde a inicialização do publisher; em outro terminal, configure as mesmas variáveis e crie o tópico e a assinatura antes de iniciar o subscriber:
 
 ```bash
+export GCP_PROJECT_ID=pubsub-local
+export PUBSUB_EMULATOR_HOST=localhost:8085
+export DOCKER_COMPOSE_ENABLED=true
+./scripts/create-resources.sh
 ./gradlew :subscriber:bootRun
 ```
 
-```bash
-./gradlew :publisher:bootRun
-```
+O Compose é configurado para somente iniciar os serviços, mantendo o emulador ativo enquanto as aplicações compartilham o mesmo contêiner. A integração é usada no `bootRun` para desenvolvimento e está desativada por padrão. Execute os comandos a partir de `spring-gcp-pubsub`.
 
 Em outro terminal, envie uma mensagem de texto:
 
@@ -46,7 +48,7 @@ Habilite a API Pub/Sub e configure as credenciais padrão da aplicação:
 ```bash
 gcloud auth application-default login
 export GCP_PROJECT_ID=SEU_PROJECT_ID
-unset PUBSUB_EMULATOR_HOST
+unset PUBSUB_EMULATOR_HOST DOCKER_COMPOSE_ENABLED
 ./scripts/create-resources.sh
 ```
 
